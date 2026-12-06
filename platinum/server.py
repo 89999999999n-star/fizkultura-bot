@@ -12,12 +12,20 @@ import time
 from urllib.parse import parse_qsl
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from telegram import Bot
 
-from platinum.check_sub import check_subscription
-
 app = FastAPI(title="PLATINUM membership API")
+
+# Allow only the actual GitHub Pages origin, never an arbitrary third-party site.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://89999999999n-star.github.io"],
+    allow_credentials=False,
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 class SubscriptionRequest(BaseModel):
