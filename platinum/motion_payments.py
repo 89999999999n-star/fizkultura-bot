@@ -156,4 +156,5 @@ def register_handlers(app,orders,zip_path,support_contact):
     app.add_handler(MessageHandler(filters.SUCCESSFUL_PAYMENT,successful),group=-1)
     app.add_handler(CommandHandler("getpack",getpack),group=-1)
     app.add_handler(CommandHandler("paysupport",paysupport),group=-1)
+    app.add_handler(CommandHandler("support",paysupport),group=-1)
     app.add_handler(CommandHandler("terms",terms),group=-1)
