@@ -99,13 +99,21 @@ class Orders:
             return c.execute("SELECT * FROM motion_orders WHERE user_id=? AND status='paid' ORDER BY created_at LIMIT 1",
                 (user_id,)).fetchone()
 
+    def purchased(self, user_id):
+        """One confirmed purchase entitles its owner to request re-delivery."""
+        with self.db() as c:
+            return c.execute("SELECT * FROM motion_orders WHERE user_id=? AND status IN ('paid','delivered') ORDER BY created_at DESC LIMIT 1",
+                (user_id,)).fetchone()
+
     def delivered(self, payload):
         with self.db() as c:
             c.execute("UPDATE motion_orders SET status='delivered',delivered_at=? WHERE payload=? AND status='paid'",
                 (int(time.time()),payload))
 
-async def send_private_pack(bot,orders,user_id,zip_path,payload=None):
+async def send_private_pack(bot,orders,user_id,zip_path,payload=None,allow_redelivery=False):
     order=orders.undelivered(user_id,payload)
+    if not order and allow_redelivery and not payload:
+        order=orders.purchased(user_id)
     if not order:
         return False
     file=Path(zip_path).expanduser().resolve()
@@ -141,8 +149,8 @@ def register_handlers(app,orders,zip_path,support_contact):
 
     async def getpack(update,ctx):
         try:
-            ok=await send_private_pack(ctx.bot,orders,update.effective_user.id,zip_path)
-            await update.message.reply_text("Файл отправлен." if ok else "Неотправленных оплаченных заказов нет. /paysupport")
+            ok=await send_private_pack(ctx.bot,orders,update.effective_user.id,zip_path,allow_redelivery=True)
+            await update.message.reply_text("Файл отправлен." if ok else "Оплаченных заказов пока нет. /paysupport")
         except Exception:
             await update.message.reply_text("Ошибка отправки. /paysupport")
 
