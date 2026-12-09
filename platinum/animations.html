@@ -28,6 +28,25 @@ h1{font-size:37px;line-height:1.04;letter-spacing:-1.5px;margin:12px 0 11px;font
 .action[aria-disabled="true"],button:disabled{opacity:.55;cursor:not-allowed}.note{font-size:11px;color:#9e9290;line-height:1.6;margin-top:12px}
 footer{padding:4px 20px 25px;color:#8f8788;font-size:11px;text-align:center}
 @media(max-width:350px){.brand{font-size:12px;letter-spacing:1.5px}.choice{font-size:11px}h1{font-size:32px}}
+
+/* Safe animated vector demo: never exposes purchased source GIFs. */
+.preview .placeholder{width:100%;height:100%;padding:8px 8px 14px;display:grid;place-items:center;gap:4px}
+.demo-art{display:block;width:100%;height:310px;max-width:290px;overflow:visible}
+.demo-art .person{fill:#151619;stroke:#e6d9d4;stroke-width:3;stroke-linejoin:round}
+.demo-art .skin{fill:#222126;stroke:#e9e1d8;stroke-width:3;stroke-linejoin:round}
+.demo-art .line{fill:none;stroke:#eee4dd;stroke-width:3;stroke-linecap:round}
+.demo-art .pulse{fill:#a71d39;stroke:#ff8297;stroke-width:2;animation:muscleFlash 1.2s ease-in-out infinite;transform-origin:center}
+.demo-art.style5 .skin,.demo-art.style5 .person{fill:#b8b2b0;stroke:#faf5eb}
+.demo-art.style5 .line{stroke:#5f5c5b}
+.demo-art.style6 .skin,.demo-art.style6 .person{fill:#433c34;stroke:#d9c8a9}
+.demo-art.style6 .line{stroke:#e6c9a1}
+.demo-art.style7 .person,.demo-art.style7 .skin{fill:#f5eee4;stroke:#101014;stroke-width:5}
+.demo-art.style7 .line{stroke:#101014;stroke-width:5}
+.demo-art.style7 .pulse{stroke:#5b101f;stroke-width:2}
+@keyframes muscleFlash{0%,100%{fill:#5f1828;opacity:.68}50%{fill:#ff254f;opacity:1;filter:drop-shadow(0 0 7px #c9214b)}}
+@media (prefers-reduced-motion:reduce){.demo-art .pulse{animation:none}}
+.demo-status{color:#d8b8c5;font-weight:850;font-size:12px;letter-spacing:2px}
+.demo-clarification{font-size:10px;color:#b9adb0;text-align:center;line-height:1.35;max-width:270px;margin:0 auto}
 </style></head>
 <body><div class="app">
 <header><div class="brand">KIRSANOV.GYM<span>PLATINUM / OUR CRAFT</span></div><select class="language" id="lang" aria-label="Language / Язык"><option value="ru">RU</option><option value="en">EN</option></select></header>
@@ -64,12 +83,22 @@ function tr(){const d=dict[lang];document.documentElement.lang=lang;
  document.getElementById("selection").textContent=d.style+" "+style.padStart(2,"0")+" / "+d[muscle];
  sample.textContent=d[sampleReady?"freeReady":"soonFree"];
  image.alt=d.style+" "+style+" — "+d[muscle];}
+
+function demoSvg(st,mu){
+ const front=mu==="biceps";
+ const head=st==="6"?'<path class="person" d="M126 58l7-21 27-9 27 9 7 21-7 12h-54z"/><path class="line" d="M139 46h42m-50 13h58"/>':'<path class="skin" d="M135 40q25-22 50 0l-2 42-19 16-23-18z"/><path class="line" d="M148 70h22m-21 11h20"/>';
+ const torso=front?'<path class="person" d="M117 103Q139 89 159 99q28-12 49 4l29 38-17 53-16 108H111L97 194l-16-53z"/><path class="line" d="M159 103v194m-48-159 48 18 48-18m-90 37h86m-79 26h70m-68 25h66m-64 26h61"/>':'<path class="person" d="M114 100q42-19 91 0l27 49-21 60-7 94h-90l-8-94-20-60z"/><path class="line" d="M160 102v190m-38-168 38 55 38-55m-73 63 35 40 34-40m-59 70h50"/>';
+ const arms=front?'<path class="skin" d="M116 104Q90 90 69 113q-21 8-29 24l-13-15-10 15q13 48 54 46 20-5 34-24z"/><path class="skin" d="M205 104q26-16 47 9 21 8 29 24l13-15 10 15q-13 48-54 46-20-5-34-24z"/><path class="line" d="M27 137q23 35 54 14m213-14q-23 35-54 14"/>':'<path class="skin" d="M110 109q-31-13-46 15L37 229q-7 28-17 41l29 12 23-45 44-81z"/><path class="skin" d="M211 109q31-13 46 15l27 105q7 28 17 41l-29 12-23-45-44-81z"/><path class="line" d="M50 235l29-75m192 75-29-75"/>';
+ // Distinct masks: front flexor below deltoid; rear upper-arm extensor, not shoulder.
+ const muscles=front?'<path class="pulse" d="M62 131q-18 9-25 21 13 13 31 12 22-4 30-22-17-12-36-11z"/><path class="pulse" d="M258 131q18 9 25 21-13 13-31 12-22-4-30-22 17-12 36-11z"/>':'<path class="pulse" d="M66 158q-13 18-17 41l8 13q17-13 27-40l7-20z"/><path class="pulse" d="M254 158q13 18 17 41l-8 13q-17-13-27-40l-7-20z"/>';
+ return '<svg class="demo-art style'+st+'" viewBox="0 0 320 345" role="img" aria-label="Animated conceptual muscle map"><g>'+torso+arms+head+muscles+'</g></svg><div class="demo-status">'+(lang==="en"?"CONCEPT PREVIEW":"ДЕМО-ПРЕВЬЮ")+'</div><p class="demo-clarification">'+(lang==="en"?"Animated concept, not a finished GIF asset.":"Анимированная схема, не готовый GIF для продажи.")+'</p>';
+}
 function render(){document.querySelectorAll("[data-style]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.style===style)));
  document.querySelectorAll("[data-muscle]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.muscle===muscle)));
- image.style.display="none";placeholder.style.display="block";const current=++token;
+ image.style.display="none";placeholder.style.display="grid";placeholder.innerHTML=demoSvg(style,muscle);const current=++token;
  // Only safe preview exports go in this public path. Never expose the premium GIF originals.
  image.onload=()=>{if(current!==token)return;image.style.display="block";placeholder.style.display="none"};
- image.onerror=()=>{if(current!==token)return;image.style.display="none";placeholder.style.display="block"};
+ image.onerror=()=>{if(current!==token)return;image.style.display="none";placeholder.style.display="grid"};
  image.src="animations/previews/style_"+style+"_"+muscle+"_preview.gif";
  tr();}
 document.querySelectorAll("[data-style]").forEach(el=>el.addEventListener("click",()=>{style=el.dataset.style;render()}));
