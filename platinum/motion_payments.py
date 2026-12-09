@@ -158,7 +158,7 @@ def register_handlers(app,orders,zip_path,support_contact):
         await update.message.reply_text("Поддержка по оплате: "+support_contact)
 
     async def terms(update,ctx):
-        await update.message.reply_text("До покупки ознакомьтесь с условиями магазина и возвратов, опубликованными в Mini App.")
+        await update.message.reply_text("Условия покупки KIRSANOV.GYM MOTION: https://89999999999n-star.github.io/fizkultura-bot/platinum/motion-terms.html (черновик, покупки пока выключены).")
 
     app.add_handler(PreCheckoutQueryHandler(precheckout),group=-1)
     app.add_handler(MessageHandler(filters.SUCCESSFUL_PAYMENT,successful),group=-1)
