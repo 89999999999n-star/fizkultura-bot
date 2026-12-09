@@ -66,6 +66,9 @@ footer{padding:4px 20px 25px;color:#8f8788;font-size:11px;text-align:center}
 <a id="free-download" class="action" href="#" aria-disabled="true" data-i18n="soonFree">СКАЧИВАНИЕ СКОРО</a><p class="note" data-i18n="freeNote">Кнопка заработает после загрузки проверенного файла. Никаких оплат для бесплатного образца.</p></section>
 <section class="product"><div class="tag" data-i18n="collectionTag">02 / ПОЛНАЯ КОЛЛЕКЦИЯ</div><h2 data-i18n="collectionTitle">8 GIF · 4 СТИЛЯ · 2 МЫШЦЫ</h2>
 <p data-i18n="collectionDesc">Платный набор появится после подключения защищённой оплаты и автоматической выдачи. Оригинальные файлы не выкладываем в открытый доступ.</p>
+<div id="motion-checkout-panel" hidden style="margin:15px 0;padding:14px;border:1px solid #65475a;border-radius:12px">
+<label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#ded0d3"><input type="checkbox" id="motion-terms-agree" style="margin-top:3px"> <span>Я ознакомился с <a href="motion-terms.html" style="text-decoration:underline">условиями покупки и возврата</a></span></label>
+<button class="action" id="motion-stars-buy" type="button" disabled style="margin-top:10px">КУПИТЬ ЗА TELEGRAM STARS</button><p class="note" role="status" id="motion-checkout-status" aria-live="polite"></p></div>
 <a class="action" href="https://t.me/FIZKYLTYRA11" target="_blank" rel="noopener" data-i18n="joinLaunch">УЗНАТЬ О ЗАПУСКЕ</a><p class="note" data-i18n="collectionNote">Продажи ещё не открыты. Подпишись на канал, чтобы узнать о первом выпуске.</p></section>
 </main><footer>© KIRSANOV.GYM · OUR CRAFT</footer></div>
 <script>
@@ -108,4 +111,10 @@ sample.addEventListener("click",e=>{if(!sampleReady)e.preventDefault()});
 fetch("animations/free/style_7_triceps_fixed.gif",{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok||!r.headers.get("content-type")?.includes("image/gif"))return;sampleReady=true;sample.href="animations/free/style_7_triceps_fixed.gif";sample.removeAttribute("aria-disabled");tr()}).catch(()=>{});
 render();try{window.Telegram?.WebApp?.ready()}catch(_){}
 })();
-</script></body></html>
+</script>
+<!-- Disabled until the private HTTPS backend, terms, support and paid pack pass E2E tests. -->
+<script>
+window.KIRSANOV_MOTION_CHECKOUT={enabled:false,endpoint:"",allowedOrigin:""};
+if(window.KIRSANOV_MOTION_CHECKOUT.enabled){document.getElementById("motion-checkout-panel").hidden=false;}
+</script>
+<script src="motion_checkout.js" defer></script></body></html>
