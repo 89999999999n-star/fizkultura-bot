@@ -5,7 +5,7 @@ This directory contains an **opt-in backend**, not a deployed payment service. I
 ## Current infrastructure (verified from repository)
 - Public Mini App: `platinum/catalog.html` on GitHub Pages.
 - Existing separate FastAPI draft: `platinum/server.py` with /api/health and a **503** subscription endpoint; deploying this file is NOT evidenced.
-- The **actual running Telegram bot entrypoint is not present** in this repository. Do not start a second polling bot using the same token; integrate the handlers into the existing active process instead.
+- From the earlier deployment setup: VDSina VPS, systemd service `fizkultura-bot.service`, working entrypoint `/root/bot_platinum.py`, Python `/root/bot-venv/bin/python`, private environment file `/root/bot.env`. **These are historical settings, not freshly verified live state.** The actual running entrypoint is not in this GitHub repository. Inspect the VPS service before integration; do not start a second polling bot using the same token.
 - Checkout is **OFF** by default and only turns on when the private server sets `MOTION_CHECKOUT_ENABLED=1`.
 - Full GIF assets must never be committed to public `platinum/`, raw.githubusercontent.com, or GitHub Pages.
 
@@ -40,5 +40,5 @@ python -m unittest discover -s tests -p 'test_motion_payments.py' -v
 - Telegram Mini App signed authentication: https://core.telegram.org/bots/webapps
 
 ## Outstanding blocker
-The real bot host/process/deployment settings are not visible through this repository. Only the owner can locate their active host and configure the required environment variables; never assume `platinum/server.py` is actually deployed.
+The bot host is historically VDSina with `fizkultura-bot.service`, but this connector cannot inspect its live process, contents, secrets, or service health. The owner must open VDSina's server console (or SSH from their own trusted computer) and inspect `systemctl status fizkultura-bot.service` and the actual `ExecStart`, then deploy from there. Never ask them to paste `/root/bot.env`, the BOT_TOKEN, recovery codes or an SSH private key. Do not assume `platinum/server.py` is actually deployed.
 
