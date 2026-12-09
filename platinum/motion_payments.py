@@ -21,7 +21,7 @@ def verify_init_data(raw, token, max_age=3600, now=None):
     data=dict(pairs)
     if len(pairs)!=len(data) or "hash" not in data:
         raise ValueError("Malformed initData")
-    check="\n".join(f"{k}={v}" for k,v in sorted(data.items()) if k not in ("hash","signature"))
+    check="\n".join(f"{k}={v}" for k,v in sorted(data.items()) if k != "hash")
     secret=hmac.new(b"WebAppData",token.encode(),hashlib.sha256).digest()
     expect=hmac.new(secret,check.encode(),hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expect,data["hash"]):
