@@ -33,7 +33,7 @@ class PaymentTests(unittest.TestCase):
             verify_init_data(auth(),TOKEN,now=NOW+7200)
     def test_forgery(self):
         with self.assertRaises(ValueError):
-            verify_init_data(auth().replace("%2242%22","%2243%22"),TOKEN,now=NOW)
+            verify_init_data(auth().replace("%3A42", "%3A43"),TOKEN,now=NOW)
     def test_precheckout(self):
         self.assertTrue(self.orders.valid(self.payload,42,199,"XTR"))
         self.assertFalse(self.orders.valid(self.payload,43,199,"XTR"))
