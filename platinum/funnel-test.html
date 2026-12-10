@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09090a">
+<title>KIRSANOV.GYM — путь к бесплатной тренировке</title>
+<style>
+:root{color-scheme:dark;--black:#09090a;--ivory:#eee7dd;--wine:#4f1625;--muted:#c0b9b3}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--ivory);font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{width:min(100%,480px);margin:auto;padding:28px 20px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:58px}.brand{font-weight:900;letter-spacing:3px;color:var(--wine)}.sub{font-size:10px;letter-spacing:2px;color:#a49a95}.badge{font-size:11px;border:1px solid #55434a;border-radius:20px;padding:5px 10px;color:var(--muted)}
+.kicker{font-size:10px;letter-spacing:3px;color:#c7bbb5}.headline{font-weight:950;font-style:italic;line-height:1.04;font-size:clamp(39px,10vw,54px);letter-spacing:-2px;margin:20px 0}.lead{color:var(--muted);max-width:380px}
+.box{margin:26px 0;padding:24px 20px;border:1px solid #4d4245;background:linear-gradient(145deg,#222025,#131316);border-radius:16px}
+h2{font-size:24px;margin:0 0 8px}p{color:var(--muted)}
+.action{display:block;width:100%;border:1px solid var(--wine);border-radius:12px;background:var(--wine);color:var(--ivory);font-weight:900;text-align:center;padding:16px 12px;font-size:13px;text-decoration:none;cursor:pointer;margin:12px 0}
+.action.secondary{background:transparent;border-color:#554e52}.action:disabled{opacity:.55;cursor:not-allowed}
+.status{color:#d8cbc5;font-size:12px;min-height:26px}.micro{color:#9e9290;font-size:11px}.row{display:flex;gap:12px;align-items:center}.num{font-size:12px;font-weight:900;background:#292125;border-radius:50%;width:30px;height:30px;flex-shrink:0;display:grid;place-items:center}
+.step{padding:10px 0}.step p{margin:4px 0 0;font-size:12px}.foot{border-top:1px solid #3b3538;padding-top:20px;margin-top:35px;font-size:11px;color:#b9aeaa}
+:focus-visible{outline:2px solid #f6e5d7;outline-offset:3px}
+</style></head>
+<body><main>
+<header class="top"><div><div class="brand">KIRSANOV.GYM</div><div class="sub">PLATINUM / OUR CRAFT</div></div><div class="badge">TEST</div></header>
+<div class="kicker">БЕСПЛАТНАЯ ТРЕНИРОВКА / FREE WORKOUT</div>
+<h1 class="headline">ТВОЙ ПЕРВЫЙ<br>ШАГ К СИЛЕ.</h1>
+<p class="lead">Познакомься с PLATINUM. Сначала посмотри наше приложение, затем подпишись на канал и получи доступ к бесплатному комплексу после его публикации.</p>
+<a class="action secondary" href="./catalog.html">ОТКРЫТЬ PLATINUM</a>
+<div class="box">
+<h2>КАК ПОЛУЧИТЬ ДОСТУП</h2>
+<div class="row step"><div class="num">1</div><div><b>Открой Mini App</b><p>Посмотри тренировки и OUR CRAFT</p></div></div>
+<div class="row step"><div class="num">2</div><div><b>Подпишись на канал</b><p>@FIZKYLTYRA11</p></div></div>
+<a class="action" href="https://t.me/FIZKYLTYRA11" target="_blank" rel="noopener">ПОДПИСАТЬСЯ НА КАНАЛ</a>
+<div class="row step"><div class="num">3</div><div><b>Проверка подписки</b><p>Проводится только на сервере после подтверждения личности Telegram</p></div></div>
+<button type="button" class="action secondary" id="check">ПРОВЕРИТЬ ПОДПИСКУ</button>
+<p class="status" id="result" role="status" aria-live="polite"></p>
+</div>
+<p class="micro">Тест интерфейса. Сервис проверки подписки и само видео ещё не подключены. Доступ не выдается до публикации тренировки и запуска защищённого сервера.</p>
+<div class="foot">Сохраняем наш фирменный дизайн. Никаких платежей или персональных данных на этой странице не собираем.</div>
+</main>
+<script>
+"use strict";
+const check=document.getElementById("check");
+const result=document.getElementById("result");
+check.addEventListener("click",function(){
+  result.textContent="Проверка подписки ещё не подключена к серверу. Мы не выдаём доступ без подтверждения.";
+});
+</script></body></html>
