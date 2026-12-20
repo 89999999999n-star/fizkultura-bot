@@ -25,4 +25,50 @@ let prior=null;try{prior=localStorage.getItem('oc-language')}catch(e){}
 const telegram=window.Telegram?.WebApp;const hint=telegram?.initDataUnsafe?.user?.language_code||navigator.language||'ru';const automatic=String(hint).toLowerCase().startsWith('ru')?'ru':'en';
 apply(prior==='ru'||prior==='en'?prior:automatic);select.addEventListener('change',()=>apply(select.value));
 })();
-</script></body></html>
+</script><script>
+/* Optional device-local launcher. Studio access is always checked by its host.
+   This script neither grants membership nor sends Telegram data to Studio. */
+(async()=>{
+  const web=window.Telegram?.WebApp;
+  const query=new URLSearchParams(location.search);
+  const fragment=new URLSearchParams(location.hash.slice(1));
+  const data=new URLSearchParams(fragment.get("tgWebAppData")||"");
+  let id=web?.initDataUnsafe?.user?.id;
+  if(!id)try{id=JSON.parse(data.get("user")||"{}").id}catch{}
+  const key="oc.launcher.v1."+(Number.isSafeInteger(id)?String(id):"local");
+  let saved="";
+  try{saved=localStorage.getItem(key)||""}catch{}
+  const incoming=query.get("tgWebAppStartParam")||data.get("start_param")||web?.initDataUnsafe?.start_param||"";
+  const active=typeof incoming==="string"&&incoming.startsWith("kg1_");
+  const code=active?incoming:saved;
+  if(!/^kg1_[A-Za-z0-9_-]{32,160}_[a-f0-9]{24}$/.test(code)||!window.crypto?.subtle)return;
+  const sum=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(code));
+  if(Array.from(new Uint8Array(sum),n=>n.toString(16).padStart(2,"0")).join("")!=="b1404dc36f4ab5adcafb308262649f26f505c446d9927fc717dc5092a8f0fea5")return;
+  const link=new URL(atob(code.slice(4,-25).replaceAll("-","+").replaceAll("_","/")));
+  if(link.protocol!=="https:"||!link.hostname.endsWith(".chatgpt.site")||link.username||link.password||link.port||link.search||link.hash||link.pathname!=="/")return;
+  const anchor=document.querySelector("#profile .content .page-title");
+  if(!anchor||document.getElementById("my-studio"))return;
+  let kept=saved===code;
+  if(active){
+    try{localStorage.setItem(key,code);kept=localStorage.getItem(key)===code}catch{}
+    try{const u=new URL(location.href);u.searchParams.delete("tgWebAppStartParam");history.replaceState(null,"",u.pathname+u.search+u.hash)}catch{}
+  }
+  const card=document.createElement("article");card.className="panel";card.id="my-studio";
+  const title=document.createElement("h3");title.textContent="KIRSANOV STUDIO";
+  const note=document.createElement("p");
+  const open=document.createElement("a");open.className="button wine";open.target="_blank";open.rel="noopener noreferrer";open.href=link.href;
+  const remove=document.createElement("button");remove.className="button dark";remove.style.marginTop="10px";
+  const label=()=>{
+    const ru=document.documentElement.lang!=="en";
+    note.textContent=kept?(ru?"Личный редактор заголовков и GIF. Вход через ChatGPT.":"Private title and GIF editor. Sign in with ChatGPT."):(ru?"Ярлык доступен до закрытия окна.":"Available until this window is closed.");
+    open.textContent=ru?"ОТКРЫТЬ РЕДАКТОР":"OPEN EDITOR";
+    remove.textContent=ru?"УБРАТЬ ЯРЛЫК":"REMOVE SHORTCUT";
+  };
+  label();document.querySelector("#lang-switch")?.addEventListener("change",label);
+  open.addEventListener("click",e=>{if(typeof web?.openLink==="function")try{web.openLink(link.href);e.preventDefault()}catch{}});
+  remove.addEventListener("click",()=>{try{localStorage.removeItem(key)}catch{}card.remove()});
+  card.append(title,note,open,remove);anchor.after(card);
+  if(active)document.querySelector('.footnav [data-tab="profile"]')?.click();
+})().catch(()=>{});
+</script>
+</body></html>
